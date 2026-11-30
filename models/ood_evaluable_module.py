@@ -233,7 +233,7 @@ class OODEvaluable(pl.LightningModule):
                     for top_k in range(2, 9):
                         topk_accuracy[top_k].append(topks[top_k](self.get_softmax_output(outputs, self.datashift_dm)[offsets[_]:offsets[_+1]],
                                          outputs['y_true'][offsets[_]:offsets[_+1]].int()).unsqueeze(0).item())
-                        result_latex[f"{self.datashift_dm.subsets_datasets_names[_+1]}_{prefix}_top{top_k}acc"] = topk_accuracy[top_k][-1].item()
+                        result_latex[f"{self.datashift_dm.subsets_datasets_names[_+1]}_{prefix}_top{top_k}acc"] = topk_accuracy[top_k][-1]
 
                 print(f"{self.datashift_dm.subsets_datasets_names[_+1]} ",accuracies[-1])
                 result_latex[f"{self.datashift_dm.subsets_datasets_names[_+1]}_{prefix}_accuracy"] = accuracies[-1].item()
@@ -248,7 +248,7 @@ class OODEvaluable(pl.LightningModule):
 
             if self.hparams.dataset == "cifar10" or self.hparams.dataset == "cifar100" or self.hparams.dataset == "imagenet1k":
                 for top_k in range(2, 9):
-                    result_latex[f"{prefix}_top{top_k}acc"] =  torch.cat(topk_accuracy[top_k],dim=0).mean()
+                    result_latex[f"{prefix}_top{top_k}acc"] = float(np.mean(topk_accuracy[top_k]))
         else:
             accuracies = acc(self.get_softmax_output(outputs,self.datashift_dm), outputs['y_true'].int()).unsqueeze(0)
             eces = ece(self.get_softmax_output(outputs,self.datashift_dm), outputs['y_true'].int()).unsqueeze(0)
